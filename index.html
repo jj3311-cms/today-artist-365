@@ -25,7 +25,9 @@
     --ink: #1E1A16;
     --ink-soft: #4E4740;
     --muted: #7B7267;
-    --accent: #9A3E25;
+    --accent: #8C3B2B;
+    --accent-deep: #6E2B1E;
+    --accent-wash: #F3E3DA;
     --brown: #7A5A3B;
     --gold: #B79B6F;
     --line: rgba(30, 26, 22, .18);
@@ -75,6 +77,7 @@
   /* ===== 매거진 마스트헤드 ===== */
   .masthead {
     padding: 0 20px;
+    border-top: 5px solid var(--accent);
     border-bottom: 3px double var(--ink);
   }
   @media (min-width: 800px) { .masthead { padding: 0 48px; } }
@@ -85,6 +88,7 @@
     font-variant-numeric: tabular-nums;
   }
   @media (min-width: 800px) { .mast-meta { font-size: 12px; } }
+  .mast-meta #mastIssue { color: var(--accent); font-weight: 700; letter-spacing: .1em; }
   .mast-title {
     margin: 9px 0 2px; text-align: center;
     font-family: var(--serif); font-weight: 700;
@@ -121,14 +125,19 @@
   }
   .cover-text { display: flex; flex-direction: column; min-width: 0; }
   .cover-kicker {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
     margin: 0 0 14px; font-size: 12.5px; letter-spacing: .12em;
-    color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums;
+    color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums;
   }
-  .cover-kicker .sep { margin: 0 6px; color: var(--gold); }
+  .cover-kicker .sep { display: none; }
+  .cover-kicker #dayIndex {
+    display: inline-block; padding: 3px 10px 2px; border-radius: 999px;
+    background: var(--accent); color: #FFF7F0; font-size: 11.5px; letter-spacing: .06em;
+  }
   #artistName {
     margin: 0; font-family: var(--serif); font-weight: 700;
     font-size: clamp(40px, 10.8vw, 70px); line-height: 1.12; letter-spacing: -.025em;
-    color: var(--ink); word-break: keep-all; outline: none;
+    color: var(--ink); word-break: keep-all; text-wrap: balance; outline: none;
   }
   .cover-en {
     margin: 12px 0 0; font-family: var(--latin-display); font-style: italic;
@@ -194,11 +203,13 @@
   @media (min-width: 900px) { .essay p { font-size: 17.5px; } }
   .essay > p:first-of-type::first-letter {
     float: left; font-family: var(--serif); font-weight: 700;
-    font-size: 4.35em; line-height: .84; padding: .05em .12em 0 0; color: var(--accent);
+    font-size: 4.6em; line-height: .82; padding: .06em .12em 0 0; color: var(--accent);
   }
   .essay .pull {
-    margin: 34px 0 38px; padding: 26px 0 24px;
-    border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line);
+    margin: 34px 0 38px; padding: 18px 20px 18px 22px;
+    border-left: 4px solid var(--accent);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: linear-gradient(90deg, var(--accent-wash) 0%, rgba(243, 227, 218, 0) 88%);
   }
   .pull-text {
     margin: 0; font-family: var(--serif); font-weight: 700;
@@ -207,14 +218,14 @@
   }
   .pull-text::before { content: '“'; color: var(--accent); }
   .pull-text::after { content: '”'; color: var(--accent); }
-  .pull-by { margin: 12px 0 0; font-size: 12.5px; letter-spacing: .04em; color: var(--muted); }
+  .pull-by { margin: 12px 0 0; font-size: 12.5px; letter-spacing: .04em; color: var(--accent-deep); font-weight: 600; }
   .pull-by::before { content: '— '; }
 
   .share-row { margin: 36px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
   .copy-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     min-height: 48px; padding: 13px 24px;
-    background: var(--ink); color: var(--paper); border: none; border-radius: 2px;
+    background: var(--accent); color: var(--paper); border: none; border-radius: 2px;
     font-size: 16px; font-weight: 600; letter-spacing: .01em; cursor: pointer;
   }
   .copy-btn:active { transform: translateY(1px); }
@@ -225,8 +236,9 @@
   .rail { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   .rail-box { border-top: 2px solid var(--ink); padding-top: 14px; min-width: 0; }
   .rail-label {
-    margin: 0 0 12px; font-size: 11.5px; letter-spacing: .16em;
-    color: var(--accent); font-weight: 600;
+    display: inline-block; margin: 0 0 12px; padding: 4px 12px 3px;
+    background: var(--accent); color: #FFF7F0; border-radius: 2px;
+    font-size: 11.5px; letter-spacing: .16em; font-weight: 700;
   }
   .wi-title {
     margin: 0; font-family: var(--serif); font-weight: 700;
@@ -247,7 +259,7 @@
   .wi-links { margin: 12px 0 0; font-size: 12.5px; line-height: 1.8; color: var(--muted); }
   .wi-links a { color: var(--brown); font-weight: 600; }
 
-  .exh-card { border: 1px solid var(--line); background: var(--paper-deep); padding: 16px 16px 14px; }
+  .exh-card { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--accent-wash); padding: 16px 16px 14px; }
   .exh-title {
     display: inline-block; margin-bottom: 10px;
     font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 1.42;
@@ -256,7 +268,7 @@
   }
   .exh-meta { margin: 0 0 10px; padding: 0; font-size: 13px; line-height: 1.65; }
   .exh-meta div { display: flex; gap: 8px; margin: 0 0 3px; }
-  .exh-meta dt { flex: none; width: 44px; color: var(--brown); }
+  .exh-meta dt { flex: none; width: 44px; color: var(--accent-deep); font-weight: 600; }
   .exh-meta dd { margin: 0; color: var(--ink-soft); word-break: keep-all; }
   .exh-note { margin: 0 0 10px; font-size: 13px; line-height: 1.72; color: var(--ink-soft); word-break: keep-all; }
   .exh-link { margin: 0; font-size: 12.5px; }
@@ -267,8 +279,9 @@
   @media (min-width: 900px) { .gallery { padding: 48px 0 12px; } }
   .section-head { margin-bottom: 22px; }
   .section-no {
-    margin: 0 0 6px; font-size: 11.5px; letter-spacing: .18em;
-    color: var(--accent); font-weight: 600;
+    display: inline-block; margin: 0 0 10px; padding: 4px 12px 3px;
+    background: var(--accent); color: #FFF7F0; border-radius: 2px;
+    font-size: 11.5px; letter-spacing: .16em; font-weight: 700;
   }
   .section-title {
     margin: 0; font-family: var(--serif); font-weight: 700;
@@ -280,9 +293,18 @@
 
   .gal-fig { margin: 0; min-width: 0; }
   .gal-btn {
+    position: relative;
     display: flex; align-items: center; justify-content: center;
     width: 100%; margin: 0; padding: 12px; background: #fff;
     border: 1px solid var(--line); cursor: zoom-in; overflow: hidden;
+  }
+  .gal-no {
+    position: absolute; top: 12px; left: 12px; z-index: 2;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 34px; height: 26px; padding: 0 8px;
+    background: var(--accent); color: #FFF7F0; border-radius: 2px;
+    font-family: var(--latin-display); font-size: 13px; font-weight: 700;
+    letter-spacing: .05em; line-height: 1; pointer-events: none;
   }
   .gal-btn:active { transform: translateY(1px); }
   .gal-btn img { display: block; }
@@ -343,7 +365,7 @@
     border: 1px solid var(--ink); border-radius: 2px;
     color: var(--ink); font-size: 13.5px; font-weight: 600; text-decoration: none;
   }
-  .explore-links a:first-child { background: var(--ink); color: var(--paper); }
+  .explore-links a:first-child { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 
   /* ===== 아카이브 ===== */
   .archive { padding: 42px 0 12px; }
@@ -366,7 +388,7 @@
     background: transparent; color: var(--ink-soft);
     font-size: 13.5px; font-weight: 600; cursor: pointer;
   }
-  .chip.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: var(--paper); }
   .search-wrap { display: block; width: 100%; max-width: 280px; }
   @media (max-width: 759px) { .search-wrap { max-width: none; } }
   .archive-search {
@@ -384,7 +406,7 @@
     background: var(--paper-soft); border: 1px solid var(--line-light); border-radius: 0;
     cursor: pointer;
   }
-  .arch-card.active { border-color: var(--ink); background: var(--paper-deep); }
+  .arch-card.active { border-color: var(--accent); background: var(--accent-wash); box-shadow: inset 4px 0 0 var(--accent); }
   .arch-thumb {
     flex: none; width: 58px; height: 74px; object-fit: cover; object-position: center 42%;
     border: 1px solid var(--line-light); background: #fff;
@@ -411,7 +433,7 @@
   /* ===== 바닥글 ===== */
   .site-foot {
     margin: 30px 0 0; padding: 24px 20px calc(26px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--ink); text-align: center;
+    border-top: 4px solid var(--accent); text-align: center;
   }
   .foot-brand {
     margin: 0; font-family: var(--serif); font-weight: 700;
@@ -440,10 +462,14 @@
   .lb-cap { margin: 16px 0 0; color: #F2EBDF; text-align: left; }
   .lb-title { margin: 0 0 4px; font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.55; }
   .lb-meta { margin: 0 0 2px; font-size: 13px; line-height: 1.65; color: #D8CDBD; word-break: keep-all; }
-  .lb-license { margin: 0 0 2px; font-size: 12px; line-height: 1.65; color: #C9B999; word-break: keep-all; }
-  .lb-note { margin: 8px 0 0; font-size: 13.5px; line-height: 1.75; color: #EDE5D8; word-break: keep-all; }
-  .lb-link { margin: 10px 0 0; font-size: 12.5px; line-height: 1.7; }
-  .lb-link a { color: #E4CFA6; text-underline-offset: 2px; }
+  .lb-license { margin: 0; font-size: 11px; line-height: 1.65; color: #A99B87; word-break: keep-all; }
+  .lb-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.75; color: #EDE5D8; word-break: keep-all; }
+  .lb-ref {
+    margin: 14px 0 0; padding-top: 10px; border-top: 1px solid rgba(247, 240, 228, .16);
+    font-size: 11px; line-height: 1.7; color: #A99B87; word-break: keep-all;
+  }
+  .lb-link { margin: 4px 0 0; font-size: 11px; line-height: 1.7; color: #A99B87; }
+  .lb-link a { color: #C9B48C; text-underline-offset: 2px; }
 
   /* ===== 복사 문구 시트(클립보드 실패 시) ===== */
   .copy-sheet {
@@ -596,9 +622,11 @@
     <div class="lb-cap">
       <p id="lbTitle" class="lb-title"></p>
       <p id="lbMeta" class="lb-meta"></p>
-      <p id="lbLicense" class="lb-license"></p>
       <p id="lbNote" class="lb-note"></p>
-      <p id="lbLink" class="lb-link"></p>
+      <div id="lbRef" class="lb-ref" aria-label="작품 참고 정보">
+        <p id="lbLicense" class="lb-license"></p>
+        <p id="lbLink" class="lb-link"></p>
+      </div>
     </div>
   </div>
 </div>
@@ -860,21 +888,18 @@
       els.workImg.alt = '';
     }
 
-    // 표지 화보 캡션: 제목 · 연도 · 소장처 · 소장품 번호 · 라이선스
+    // 표지 화보 캡션(v2.1): 작품명 · 제작연도 · 소장처만. 소장품 번호·라이선스는 확대 보기 하단 참고 문구로.
     clear(els.workCap);
     var c1 = mk('span', 'cap-line');
     c1.appendChild(mk('b', null, '〈' + (w.title || '') + (w.titleEn ? ' ' + w.titleEn : '') + '〉'));
-    c1.appendChild(document.createTextNode((w.year ? ', ' + w.year : '') + (w.medium ? ' · ' + w.medium : '')));
+    c1.appendChild(document.createTextNode((w.year ? ' · ' + w.year : '')));
     els.workCap.appendChild(c1);
 
-    var c2 = mk('span', 'cap-line');
     var coll = (w.collection || '') + (w.collectionEn ? ' (' + w.collectionEn + ')' : '');
-    c2.textContent = (coll ? coll + ' 소장' : '') + (w.accession ? ' · 소장품 번호 ' + w.accession : '');
-    els.workCap.appendChild(c2);
-
-    if (w.license) {
-      els.workCap.appendChild(mk('span', 'cap-line license-line',
-        '라이선스: ' + w.license + (w.licenseBasis ? ' — ' + w.licenseBasis : '')));
+    if (coll) {
+      var c2 = mk('span', 'cap-line');
+      c2.textContent = coll + ' 소장';
+      els.workCap.appendChild(c2);
     }
 
     renderWorkInfo(entry);
@@ -903,9 +928,8 @@
       dl.appendChild(r);
     }
     row('재료', w.medium);
+    row('크기', w.dimensions);
     row('소장', (w.collection || '') + (w.collectionEn ? ' (' + w.collectionEn + ')' : ''));
-    row('소장품 번호', (w.accession || '') + (w.creditLine ? ' · ' + w.creditLine : ''));
-    row('라이선스', w.license ? (w.license + (w.licenseBasis ? ' — ' + w.licenseBasis : '')) : '');
     els.workInfo.appendChild(dl);
 
     if (w.source || w.collectionUrl) {
@@ -999,21 +1023,24 @@
     var who = (entry.artist && entry.artist.name) ? entry.artist.name + '의 ' : '';
     els.gallerySub.textContent = who + '다른 작품 ' + items.length + '점 · 작품을 누르면 크게 볼 수 있습니다';
 
-    els.galleryList.appendChild(buildGalleryFigure(items[0], true));
+    els.galleryList.appendChild(buildGalleryFigure(items[0], true, 1));
     var rest = items.slice(1);
     if (rest.length) {
       var row = mk('div', 'gal-row' + (rest.length === 1 ? ' gal-row-single' : ''));
-      rest.forEach(function (item) { row.appendChild(buildGalleryFigure(item, false)); });
+      rest.forEach(function (item, i) { row.appendChild(buildGalleryFigure(item, false, i + 2)); });
       els.galleryList.appendChild(row);
     }
   }
 
-  function buildGalleryFigure(item, isFeature) {
+  function buildGalleryFigure(item, isFeature, index) {
     var fig = mk('figure', 'gal-fig ' + (isFeature ? 'gal-feat' : 'gal-item'));
 
     var btn = mk('button', 'gal-btn');
     btn.type = 'button';
     btn.setAttribute('aria-label', '〈' + (item.title || '') + '〉 크게 보기');
+    var no = mk('span', 'gal-no', pad2(index || 1));
+    no.setAttribute('aria-hidden', 'true');
+    btn.appendChild(no);
     var img = mk('img', 'gal-img');
     img.src = item.image || '';
     img.alt = item.alt || ((item.title || '') + ' 작품');
@@ -1027,12 +1054,7 @@
 
     var cap = mk('figcaption', 'gal-cap');
     var coll = (item.collection || '') + (item.collectionEn ? ' (' + item.collectionEn + ')' : '');
-    var metaText = [
-      item.medium,
-      coll ? coll + ' 소장' : '',
-      item.accession ? '소장품 번호 ' + item.accession : ''
-    ].filter(Boolean).join(' · ');
-    var licText = item.license ? ('라이선스: ' + item.license + (item.licenseBasis ? ' — ' + item.licenseBasis : '')) : '';
+    var collText = coll ? coll + ' 소장' : '';
     var dated = (item.titleEn || '') + (item.year ? (item.titleEn ? ', ' : '') + item.year : '');
 
     if (isFeature) {
@@ -1043,8 +1065,7 @@
 
       var body = mk('div', 'gal-feat-body');
       if (item.note) body.appendChild(mk('p', 'gal-note', item.note));
-      if (metaText) body.appendChild(mk('span', 'gal-meta', metaText));
-      if (licText) body.appendChild(mk('span', 'gal-license', licText));
+      if (collText) body.appendChild(mk('span', 'gal-meta', collText));
       body.appendChild(mk('span', 'gal-zoom', '눌러서 크게 보기'));
       cap.appendChild(body);
     } else {
@@ -1053,8 +1074,7 @@
       if (dated) nm.appendChild(mk('span', 'gal-en', ' ' + dated));
       cap.appendChild(nm);
       if (item.note) cap.appendChild(mk('p', 'gal-note', item.note));
-      if (metaText) cap.appendChild(mk('span', 'gal-meta', metaText));
-      if (licText) cap.appendChild(mk('span', 'gal-license', licText));
+      if (collText) cap.appendChild(mk('span', 'gal-meta', collText));
       cap.appendChild(mk('span', 'gal-zoom', '눌러서 크게 보기'));
     }
 
@@ -1068,10 +1088,13 @@
     els.lbImg.alt = item.alt || ((item.title || '') + ' 작품');
     els.lbTitle.textContent = '〈' + (item.title || '') + '〉 ' + (item.titleEn || '') + (item.year ? ', ' + item.year : '');
     var coll = (item.collection || '') + (item.collectionEn ? ' (' + item.collectionEn + ')' : '');
-    var parts = [item.medium, coll ? coll + ' 소장' : ''];
-    if (item.accession) parts.push('소장품 번호 ' + item.accession + (item.creditLine ? ' · ' + item.creditLine : ''));
+    var parts = [item.medium, item.dimensions, coll ? coll + ' 소장' : ''];
     els.lbMeta.textContent = parts.filter(Boolean).join(' · ');
-    els.lbLicense.textContent = '라이선스: ' + (item.license || '') + (item.licenseBasis ? ' — ' + item.licenseBasis : '');
+    var refParts = [];
+    if (item.accession) refParts.push('소장품 번호 ' + item.accession);
+    if (item.creditLine) refParts.push(item.creditLine);
+    if (item.license) refParts.push('라이선스: ' + item.license + (item.licenseBasis ? ' — ' + item.licenseBasis : ''));
+    els.lbLicense.textContent = refParts.join(' · ');
     els.lbNote.textContent = item.note || '';
     els.lbNote.hidden = !item.note;
 
