@@ -9,10 +9,11 @@ window.ARTIST365_DATA = {
     "siteUrl": "https://jj3311-cms.github.io/today-artist-365/",
     "firstDate": "2027-01-01",
     "updated": "2026-12-21",
-    "version": "v2.4",
+    "version": "v2.5",
     "links": {
       "cultureFinder": "https://jj3311-cms.github.io/culture-finder/",
-      "openChat": "https://open.kakao.com/o/gz3MLW1i"
+      "openChat": "https://open.kakao.com/o/gz3MLW1i",
+      "artChat": "https://open.kakao.com/o/gNkvpp2i"
     }
   },
   "entries": [
