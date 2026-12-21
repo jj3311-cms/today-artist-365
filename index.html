@@ -69,7 +69,7 @@
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
   .copy-btn:focus-visible, .chip:focus-visible, .arch-card:focus-visible,
-  .gal-btn:focus-visible, .explore-links a:focus-visible, .lb-close:focus-visible,
+  .gal-btn:focus-visible, .gal-zoom:focus-visible, .explore-links a:focus-visible, .lb-close:focus-visible,
   .archive-search:focus-visible, .exh-title:focus-visible, a:focus-visible, #artistName:focus-visible {
     outline: 2px solid var(--accent); outline-offset: 2px;
   }
@@ -375,7 +375,13 @@
   .gal-note { margin: 7px 0 0; font-size: 13.5px; line-height: 1.72; color: var(--ink-soft); word-break: keep-all; }
   .gal-meta { display: block; margin-top: 6px; font-size: 12px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
   .gal-license { display: block; margin-top: 3px; font-size: 12px; line-height: 1.65; color: var(--brown); word-break: keep-all; }
-  .gal-zoom { display: block; margin-top: 7px; font-size: 12px; letter-spacing: .05em; color: var(--accent); }
+  .gal-zoom {
+    display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 6px 2px;
+    border: 0; background: transparent; font-family: inherit; font-size: 12px; line-height: 1.4;
+    letter-spacing: .05em; color: var(--accent); cursor: pointer; text-align: left;
+    text-decoration: underline; text-decoration-color: rgba(140, 59, 43, .35); text-underline-offset: 3px;
+  }
+  .gal-zoom:hover { text-decoration-color: var(--accent); }
 
   .gal-feat .gal-cap { margin-top: 16px; }
   @media (min-width: 760px) {
@@ -488,6 +494,12 @@
     background: var(--paper-soft); color: var(--accent-deep);
     font-size: 13px; font-weight: 600; letter-spacing: .01em;
     text-decoration: none;
+  }
+  .foot-ver {
+    width: fit-content; margin: 12px auto 0; padding-top: 9px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px; line-height: 1.5; letter-spacing: .06em;
+    color: #6A6157; font-variant-numeric: tabular-nums; white-space: nowrap;
   }
 
   /* ===== 확대 보기 ===== */
@@ -670,6 +682,7 @@
   <p class="foot-brand">오늘의 화가 365</p>
   <p class="foot-op">구름 · @choims63</p>
   <p class="foot-chat"><a id="footChat" href="https://open.kakao.com/o/gNkvpp2i" target="_blank" rel="noopener noreferrer">💬 명화산책 오픈채팅방</a></p>
+  <p class="foot-ver">v2.6 · <time datetime="2026-12-22T06:35+09:00">2026.12.22 06:35</time> 수정</p>
 </footer>
 
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="작품 크게 보기" hidden>
@@ -1101,10 +1114,11 @@
     clear(els.essay);
     var paras = entry.essay || [];
     var pq = entry.pullQuote || null;
+    var pullAfter = (typeof entry.pullAfter === 'number') ? entry.pullAfter : 1;
     var inserted = false;
     paras.forEach(function (txt, i) {
       els.essay.appendChild(mk('p', null, txt));
-      if (!inserted && pq && i === 1) {
+      if (!inserted && pq && i === pullAfter) {
         els.essay.appendChild(buildPull(pq));
         inserted = true;
       }
@@ -1152,6 +1166,14 @@
     btn.addEventListener('click', function () { openLightbox(item); });
     fig.appendChild(btn);
 
+    function buildZoomButton() {
+      var zb = mk('button', 'gal-zoom', '눌러서 크게 보기');
+      zb.type = 'button';
+      zb.setAttribute('aria-label', '〈' + (item.title || '') + '〉 눌러서 크게 보기');
+      zb.addEventListener('click', function (e) { e.stopPropagation(); openLightbox(item); });
+      return zb;
+    }
+
     var cap = mk('figcaption', 'gal-cap');
     var coll = (item.collection || '') + (item.collectionEn ? ' (' + item.collectionEn + ')' : '');
     var collText = coll ? coll + ' 소장' : '';
@@ -1166,7 +1188,7 @@
       var body = mk('div', 'gal-feat-body');
       if (item.note) body.appendChild(mk('p', 'gal-note', item.note));
       if (collText) body.appendChild(mk('span', 'gal-meta', collText));
-      body.appendChild(mk('span', 'gal-zoom', '눌러서 크게 보기'));
+      body.appendChild(buildZoomButton());
       cap.appendChild(body);
     } else {
       var nm = mk('span', 'gal-name');
@@ -1175,7 +1197,7 @@
       cap.appendChild(nm);
       if (item.note) cap.appendChild(mk('p', 'gal-note', item.note));
       if (collText) cap.appendChild(mk('span', 'gal-meta', collText));
-      cap.appendChild(mk('span', 'gal-zoom', '눌러서 크게 보기'));
+      cap.appendChild(buildZoomButton());
     }
 
     fig.appendChild(cap);
@@ -1267,6 +1289,10 @@
       }
       return true;
     });
+
+    // 아카이브는 최신 날짜가 맨 위로 오도록 역순(내림차순)으로 표시한다.
+    // (필터가 새 배열을 만들므로 원본 visible의 오름차순은 이전/다음 페이저에 그대로 남는다.)
+    list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
 
     var filtered = (state.archiveMonth !== 'all') || q.length > 0;
     els.archiveCount.textContent = filtered
