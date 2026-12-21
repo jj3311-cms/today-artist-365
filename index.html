@@ -274,6 +274,33 @@
   .exh-link { margin: 0; font-size: 12.5px; }
   .exh-link a { font-weight: 600; }
 
+  /* ===== 이전·다음 화가 ===== */
+  .day-nav {
+    display: flex; gap: 10px; margin: 0; padding: 16px 0 4px;
+  }
+  .day-nav-bottom { margin-top: 34px; padding: 18px 0 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .day-nav-btn {
+    flex: 1 1 0; min-width: 0; min-height: 52px;
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    padding: 9px 14px; border: 1px solid var(--line); border-radius: 2px;
+    background: var(--paper-soft); color: var(--ink); text-align: left; cursor: pointer;
+  }
+  .day-nav-btn:hover { border-color: var(--accent); }
+  .day-nav-btn:active { transform: translateY(1px); }
+  .day-nav-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .day-nav-next { text-align: right; align-items: flex-end; }
+  .day-nav-dir {
+    font-size: 11.5px; letter-spacing: .08em; color: var(--accent); font-weight: 700;
+  }
+  .day-nav-name {
+    max-width: 100%;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    font-family: var(--serif); font-weight: 700; font-size: 15.5px; line-height: 1.45;
+    color: var(--ink); word-break: keep-all;
+  }
+  @media (max-width: 480px) { .day-nav-name { font-size: 14.5px; } }
+  .day-nav-spacer { flex: 1 1 0; min-width: 0; }
+
   /* ===== 화보 갤러리 ===== */
   .gallery { padding: 38px 0 10px; border-top: 1px solid var(--ink); }
   @media (min-width: 900px) { .gallery { padding: 48px 0 12px; } }
@@ -555,6 +582,8 @@
       </figure>
     </header>
 
+    <nav id="dayNavTop" class="day-nav day-nav-top" aria-label="이전·다음 화가"></nav>
+
     <div class="editorial">
       <div class="column">
         <div id="essay" class="essay"></div>
@@ -578,6 +607,8 @@
       </header>
       <div id="galleryList" class="gallery-list"></div>
     </section>
+
+    <nav id="dayNavBottom" class="day-nav day-nav-bottom" aria-label="이전·다음 화가"></nav>
 
     <section class="explore" aria-label="더 찾아보기">
       <p class="explore-title">전국에서 열리는 다른 전시와 공연도 찾아보세요</p>
@@ -735,6 +766,9 @@
   }
 
   function currentVisible() {
+    // ?date= 검수용 미리보기에서는 3일 치 전체를 보여 주고, 지정한 날짜를 선택한다.
+    // 실제 공개(파라미터 없음)에서는 한국 시간 오늘까지의 화가만 노출한다.
+    if (state.urlDate) return state.entries.slice();
     var base = baseDate();
     return state.entries.filter(function (e) { return e.date <= base; });
   }
@@ -756,6 +790,7 @@
   }
 
   function buildCopyText(entry) {
+    if (entry.kakaoText) return entry.kakaoText;
     var a = entry.artist || {}, w = entry.work || {};
     var lines = [];
     lines.push('오늘의 화가 365 · ' + fmtKoDate(entry.date));
@@ -861,7 +896,46 @@
     state.selectedDate = current.date;
 
     renderDetail(current);
+    renderDayNav(current, visible);
     renderArchive(visible, current.date);
+  }
+
+  function buildDayNavBtn(entry, dir) {
+    if (!entry) {
+      var sp = mk('span', 'day-nav-spacer');
+      sp.setAttribute('aria-hidden', 'true');
+      return sp;
+    }
+    var b = mk('button', 'day-nav-btn day-nav-' + dir);
+    b.type = 'button';
+    b.setAttribute('data-date', entry.date);
+    b.appendChild(mk('span', 'day-nav-dir', dir === 'prev' ? '← 이전 화가' : '다음 화가 →'));
+    var label = (+entry.date.slice(5, 7)) + '월 ' + (+entry.date.slice(8, 10)) + '일 · ' + ((entry.artist && entry.artist.name) || '');
+    b.appendChild(mk('span', 'day-nav-name', label));
+    b.addEventListener('click', function () {
+      state.selectedDate = entry.date;
+      render();
+      window.scrollTo(0, 0);
+      if (els.artistName) {
+        try { els.artistName.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+      }
+    });
+    return b;
+  }
+
+  function renderDayNav(current, visible) {
+    var idx = -1;
+    for (var i = 0; i < visible.length; i++) {
+      if (visible[i].date === current.date) idx = i;
+    }
+    var prev = idx > 0 ? visible[idx - 1] : null;
+    var next = (idx >= 0 && idx < visible.length - 1) ? visible[idx + 1] : null;
+    [els.dayNavTop, els.dayNavBottom].forEach(function (nav) {
+      if (!nav) return;
+      clear(nav);
+      nav.appendChild(buildDayNavBtn(prev, 'prev'));
+      nav.appendChild(buildDayNavBtn(next, 'next'));
+    });
   }
 
   function renderDetail(entry) {
@@ -1224,6 +1298,7 @@
       workImg: $('workImg'), workCap: $('workCap'),
       essay: $('essay'), kakaoCopy: $('kakaoCopy'),
       workInfo: $('workInfo'), exhibition: $('exhibition'),
+      dayNavTop: $('dayNavTop'), dayNavBottom: $('dayNavBottom'),
       gallery: $('gallery'), gallerySub: $('gallerySub'), galleryList: $('galleryList'),
       exploreFinder: $('exploreFinder'), exploreChat: $('exploreChat'),
       archiveTools: $('archiveTools'), monthChips: $('monthChips'),
@@ -1237,7 +1312,7 @@
 
     var params = new URLSearchParams(location.search);
     var d = params.get('date');
-    if (d && isValidDateStr(d)) state.urlDate = d;
+    if (d && isValidDateStr(d)) { state.urlDate = d; state.selectedDate = d; }
 
     var preset = document.documentElement.getAttribute('data-preview-date');
     if (preset && isValidDateStr(preset)) state.defaultDate = preset;
