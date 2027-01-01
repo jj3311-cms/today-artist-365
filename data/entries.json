@@ -139,7 +139,15 @@
           "note": "바위 동굴 속 성모와 두 아기, 천사. 오른쪽 천사가 손가락으로 작은 세례자 요한을 가리키며 우리를 빤히 바라봅니다. 돈 문제로 의뢰처와 다툰 끝에 런던에도 쌍둥이 같은 한 점이 남았습니다."
         }
       ],
-      "exhibition": null,
+      "exhibition": {
+        "label": "해외 상설 소장처",
+        "title": "모나리자",
+        "venue": "루브르 박물관 드농관 1층 711호실 '살 데 타' (프랑스 파리)",
+        "period": "상설 전시 · 연중 (매주 화요일 휴관, 1월 1일·5월 1일·12월 25일 휴관)",
+        "fee": "성인 €22(유럽경제지역 거주자) · €32(비유럽경제지역 거주자, 한국 관람객 해당) · 18세 미만 무료",
+        "note": "루브르는 다 빈치 회화 5점과 드로잉 22점을 소장한 세계 최대의 다 빈치 컬렉션을 갖추고 있습니다. 〈모나리자〉(1503~1519, 포플러 패널에 유채, 79.4×53.4cm, INV 779)는 1966년부터 루브르에서 가장 큰 전시실인 살 데 타(711호실)에 옮겨졌고, 2005년부터는 방 한가운데의 온도·습도 조절 유리 진열대 안에 단독으로 전시되며, 루브르 공식 컬렉션 누리집에도 '현재 루브르에 전시 중'으로 표기돼 있습니다. 관람시간은 월·목·토·일 09:00~18:00, 수·금 09:00~21:00이고 마지막 입장은 마감 1시간 전입니다. 시간 지정 예약이 권장되며(무료 입장객 포함), 연말연시처럼 예약이 필수로 바뀌는 기간이 있으니 방문 전 루브르 공식 누리집에서 확인하시기 바랍니다.",
+        "url": "https://collections.louvre.fr/en/ark:/53355/cl010062370"
+      },
       "sources": [
         "Musée du Louvre, collections — Portrait de Lisa Gherardini, épouse de Francesco del Giocondo, dit La Joconde ou Monna Lisa (INV. 779, 1503–1519) : https://collections.louvre.fr/en/ark:/53355/cl010062370",
         "Musée du Louvre, collections — La Vierge, l'Enfant Jésus, saint Jean Baptiste et un ange, dit La Vierge aux rochers (INV. 777, 1483–1494) : https://collections.louvre.fr/en/ark:/53355/cl010062373",
@@ -592,7 +600,15 @@
           "note": "사실적인 얼굴과 기하학적 장식 배경의 대비. 의자 천에는 고대 이집트의 '눈' 무늬가 숨어 있습니다."
         }
       ],
-      "exhibition": null,
+      "exhibition": {
+        "label": "해외 상설 소장처",
+        "title": "키스 (연인)",
+        "venue": "빈 벨베데레 상부 궁전 (오스트리아 빈 프린츠오이겐슈트라세 27, 1030)",
+        "period": "상설 전시 〈Picture this! — The Belvedere Collection from Cranach to Lassnig〉 · 매일 09:00~19:00",
+        "fee": "성인 €23.00 · 비엔나시티카드 소지자 €21.50 · 시간 지정(타임슬롯) 티켓 필수",
+        "note": "벨베데레는 클림트 회화 24점을 소장한 세계 최대의 클림트 컬렉션입니다. 〈키스 (연인)〉(1907~1909, 캔버스에 유채·금박·은박·백금박, 180×180cm, Inv. 912)는 클림트의 황금기 대표작으로, 1908년 빈 쿤스트샤우에서 〈연인들(Liebespaar)〉이라는 제목으로 처음 공개되어 그 자리에서 오늘날 벨베데레의 전신인 모더네 갤러리가 구입했고, 1909년 가을 미술관 도록에서 처음으로 〈키스(Der Kuss)〉로 표기됐습니다. 벨베데레 공식 소장품 누리집은 이 작품의 전시 장소를 '상부 궁전(Oberes Belvedere)'으로 적고 있으며, 상부 궁전의 상설 전시 〈Picture this!〉가 이 작품을 소개합니다. 온라인 티켓은 입구에서 바로 들어갈 수 있고, 2026년 9월 24일~2027년 3월 29일에는 상부 궁전 카를로네 홀에서 'CARLONE CONTEMPORARY: Asta Gröting — Things'도 함께 열립니다.",
+        "url": "https://sammlung.belvedere.at/objects/6678/der-kuss-liebespaar"
+      },
       "sources": [
         "Belvedere — The Kiss (Lovers) (um 1907–1909, 180 × 180 cm, Inv. 912, Blattgold·Blattsilber·Blattplatin, Kunstschau 1908 'Liebespaar' 첫 공개, 1908.7.10 구입 결정·25,000 Kronen·1909.7.22 인수·1909년 가을 'Der Kuss' 표기) : https://sammlung.belvedere.at/objects/6678/der-kuss-liebespaar",
         "Belvedere — Judith (1901, 84 × 42 cm, Inv. 4737, Öl und Blattgold, 1901년 3월 분리파 제10회 전시, 황금기 출발점) : https://sammlung.belvedere.at/objects/3492/judith",
@@ -738,7 +754,15 @@
           "note": "화가가 이젤 앞에 앉아 모델을 그리는 모습. 모델은 역사의 여신 클리오로, 배경의 지도는 남북으로 갈라지기 전 네덜란드 17개 주를 그린 것입니다."
         }
       ],
-      "exhibition": null,
+      "exhibition": {
+        "label": "해외 상설 소장처",
+        "title": "진주 귀걸이를 한 소녀",
+        "venue": "마우리츠하위스 15호실 (네덜란드 헤이그 플레인 29, 2501 CM)",
+        "period": "상설 전시 · 월 13:00~18:00, 화~일 10:00~18:00 (마감 30분 전까지 입장)",
+        "fee": "성인 €21(온라인 예매) / €22.50(현장) · 19세 미만 무료 · 마우리츠하위스+빌렘 5세 갤러리 콤보 €24(온라인) / €25(현장)",
+        "note": "〈진주 귀걸이를 한 소녀〉(1665년경, 캔버스에 유채, 44.5×39cm, Inv. 670)는 초상화가 아니라 상상의 인물을 그린 '트로니'로, 공식 누리집에 15호실 전시 중(On view in Room 15)으로 표기돼 있습니다. 마우리츠하위스는 페르메이르 작품 3점을 소장하며, 같은 15호실에 〈다이아나와 님프들〉(1653~1654년경, Inv. 406)도 전시 중입니다. 다만 〈델프트 풍경〉(1660~1661년경)은 공식 누리집의 작품 페이지에 '전시 중 아님(Not on view)'으로 표시돼 있으니 방문 전에 확인하시기 바랍니다. 2027년 1월 17일까지는 마드리드 티센보르네미사 컬렉션의 주요 소장품 25점을 소개하는 특별전이 함께 열립니다.",
+        "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring"
+      },
       "sources": [
         "Mauritshuis — Girl with a Pearl Earring (c.1665, 44.5 × 39 cm, 670, 트로니, 두 번의 흰 붓질, 1881년 헤이그 경매 2굴덴 30센트, 1902년 데스 톰베 유증) : https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring",
         "Mauritshuis — How much is The Girl worth? (1881년 경매 2길더+30센트, 오늘날 약 30유로, 1885년 브레디위스, 1903년 마우리츠하위스 소장) : https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
@@ -1037,7 +1061,15 @@
           "note": "냇가에서 빨래하는 아낙네들의 일상과, 바위 뒤에서 부채로 얼굴을 슬며시 가린 채 훔쳐보는 선비. 김홍도의 풍속화에서는 좀처럼 보기 드문 은근한 시선의 해학이 담겼습니다."
         }
       ],
-      "exhibition": null,
+      "exhibition": {
+        "label": "지금 열리는 전시",
+        "title": "대구간송미술관 상설전시",
+        "venue": "대구간송미술관 전시실 1(지상 1층) · 대구광역시 수성구 미술관로 70",
+        "period": "2027.1.7(목) ~ 2027.7.4(일) · 월요일 휴관(월요일이 공휴일이면 당일 개관·다음 평일 휴관) · 1월 1일·설날·추석 당일 휴관",
+        "fee": "성인 6,000원(19~64세) · 어린이·청소년 3,000원(7~18세) · 단체(20명 이상) 성인 5,000원·어린이·청소년 2,000원 · 65세 이상·7세 미만·등록장애인·국가유공자 무료 · 대구 주민 20% 할인",
+        "note": "지난 특별전 《겸재 정선 - 조선의 눈으로 조선을 그리다》에 이어 2027년 1월 7일 새로 개막하는 상설전시입니다. 간송미술문화재단이 소장한 회화·도자·서예를 진경산수화의 전통과 조선 도자(분청사기·백자·청화백자)를 축으로 선보입니다. 공식 전시 페이지의 전시작품 목록에 김홍도 〈옹천〉이 올라 있고, 이인문 〈총석정〉, 정충엽 〈헐성루망만이천봉〉, 〈백자청화동자조어문병〉이 함께 소개됩니다. 관람시간은 동절기(11~3월) 10:00~18:00, 매표는 관람 시작 30분 전~종료 1시간 전(09:30~17:00)입니다. 새 상설전시 준비로 2026년 12월 28일~2027년 1월 6일은 임시휴관이었습니다.",
+        "url": "https://kansong.org/daegu/index.do?menu_id=00004490&menu_link=/front/ehi/selectViewEhi.do&ehi_id=ART_EHI_00000217"
+      },
       "sources": [
         "국립중앙박물관 소장품 — 씨름, 《단원 풍속도첩》 (본관6504 - 22, 세로 26.9cm, 가로 22.2cm) : https://www.museum.go.kr/site/main/relic/treasure/view?relicId=551",
         "국립중앙박물관 소장품 — 서당, 《단원 풍속도첩》 (본관6504 - 23, 세로 26.9cm, 가로 22.2cm) : https://www.museum.go.kr/site/main/relic/treasure/view?relicId=552",
