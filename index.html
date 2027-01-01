@@ -805,9 +805,9 @@
   }
 
   function currentVisible() {
-    // ?date= 검수용 미리보기에서는 3일 치 전체를 보여 주고, 지정한 날짜를 선택한다.
-    // 실제 공개(파라미터 없음)에서는 한국 시간 오늘까지의 화가만 노출한다.
-    if (state.urlDate) return state.entries.slice();
+    // ?preview=1 검수용 미리보기에서만 전체를 보여 주고,
+    // 일반 방문(?date= 포함)에서는 한국 시간 오늘과 과거의 화가만 노출한다.
+    if (state.previewMode) return state.entries.slice();
     var base = baseDate();
     return state.entries.filter(function (e) { return e.date <= base; });
   }
@@ -1365,6 +1365,7 @@
     var params = new URLSearchParams(location.search);
     var d = params.get('date');
     if (d && isValidDateStr(d)) { state.urlDate = d; state.selectedDate = d; }
+    state.previewMode = (params.get('preview') === '1');
 
     var preset = document.documentElement.getAttribute('data-preview-date');
     if (preset && isValidDateStr(preset)) state.defaultDate = preset;
